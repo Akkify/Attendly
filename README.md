@@ -31,6 +31,14 @@ The complete application is on `main`. The component branches preserve the separ
 | `tests` | Attendance and API regression suites |
 | `docs` | Setup and user guide |
 
+## Publishing changes
+
+A push to `main` starts [Attendly release checks](https://github.com/Akkify/Attendly/actions/workflows/attendly.yml). GitHub Actions runs the tests, builds the Worker with the commit ID and checks the generated pages, Google verification tag and guest access. Failed or superseded runs do not qualify for publication.
+
+The publisher runs separately in ChatGPT Sites. It checks for the latest successful push, keeps the existing database and hosting settings, and publishes the matching commit. Several quick pushes can be combined into one release. The [live revision](https://attendly-planner-r7m3.ovoidfield32.chatgpt.site/version.json) shows the last published GitHub commit. A green check means the build passed. Compare its SHA with the live revision to confirm publication.
+
+To roll back a change, revert it on `main` and let that commit pass the same checks. Keep already-applied SQL migrations unchanged. Review schema changes separately before production deployment. The publisher does not need a Sites credential stored in GitHub.
+
 ## Start a record
 
 1. Use **Sign in** to save records across devices, or stay a guest for browser-only tracking. Use the same sign-in method on every device. The optional direct Google login and ChatGPT sign-in have separate profiles. Signing out returns you to the guest view.
@@ -69,7 +77,7 @@ To enable direct Google login, create a [Google Web OAuth client](https://develo
 
 For a separate deployment, provision your own Sites project and D1 database with the `DB` binding. Supply that project's `.openai/hosting.json` locally before building and apply the schema migrations in `drizzle/`. Configure `ATTENDLY_OWNER_EMAIL` in the hosting environment as a secret. Runtime identity comes from the Sites gateway. Only deploy behind a gateway that sets and protects the authenticated identity headers. A bare Worker that trusts incoming client-supplied identity headers would let users impersonate others.
 
-Keep database exports, credentials and deployment-specific identifiers out of source control. Google sign-in is optional. If hosting your own instance, change the public links used in the offline fallback in `cloud.js`, review the policies for your own service and set up a Google client for your origin. Pushing changes here does not redeploy the published planner.
+Keep database exports, credentials and deployment-specific identifiers out of source control. Google sign-in is optional. For a separate instance, change the public links in `cloud.js` and the workflow, replace the public Search Console meta tag in `build.cjs` and `test-release.mjs`, review the policies and set up a Google client for your origin.
 
 - `core.js` contains the timetable, holiday logic, target and forecast calculations, and subject grouping.
 - `ui.js` and `forms.js` handle views, inputs and local storage.
