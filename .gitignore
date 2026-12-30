@@ -1,0 +1,33 @@
+# Dependencies and generated builds
+node_modules/
+dist/
+index.html
+coverage/
+*.log
+
+# Local hosting identifiers, credentials and sessions
+.openai/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+*.pem
+*.key
+client_secret*.json
+credentials*.json
+*.sqlite*
+*.db
+*.db-*
+*.sql.gz
+
+# Local source material and personal exports
+Timetable/
+*.pdf
+*.csv
+*.xlsx
+*.bak
+*.zip
+*.tar.gz
+Info about client server*/
+.DS_Store
+Thumbs.db
