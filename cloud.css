@@ -1,0 +1,61 @@
+[hidden]{display:none!important}
+.topcontrols,.historyBatch,.dayPick,.picks,.readOnly,#account,.loginlink,#syncalert{display:flex;align-items:center}
+.topcontrols{gap:14px}
+#account{font-size:.9rem;font-weight:660;gap:7px;border:1px solid #b8dacc;border-radius:9px;color:#076d4c;height:38px;padding:0 14px}
+#account:hover{background:#edf9f4}
+#profile{gap:7px}
+#syncalert{background:#fff3d4;padding:10px 15px;gap:12px;justify-content:space-between;border-radius:8px;font-size:.93rem;color:#734e08;margin-top:12px}
+.loading{text-align:center;padding:80px 0;color:#65756f}
+.fresh{flex:1;gap:13px}
+.calendar-art{width:68px;height:68px;border-radius:20px;background:#e3f6ed;color:#07935e;display:grid;place-items:center;margin-bottom:4px}
+.calendar-art svg{stroke-width:1.6}
+.fresh h3{font:760 1.32rem Manrope,DM,sans-serif;letter-spacing:-.55px}
+.fresh p{max-width:348px;line-height:1.6;margin-bottom:6px}
+.fresh .btn.primary{font-size:.93rem;height:42px}
+.readOnly{gap:7px}
+.holstatus{font-size:.88rem;font-weight:570;color:#64716c}
+.holstatus.excluded{color:#057b53;background:#e5f7ef;padding:5px 10px;border-radius:15px}
+.historyBatch,.dayPick{justify-content:space-between;gap:10px}
+.historyBatch{background:#f1f7f4;padding:10px 13px;border-radius:10px}
+.historyBatch>span{font-size:.92rem;color:#365348;font-weight:590}
+.historyBatch .field{display:flex;align-items:center;flex-direction:row}
+.historyBatch select{height:36px;font-size:.94rem}
+.historyBatch .select .icon{top:9px}
+.dayPick{padding:12px 0;border-top:1px solid #e3ebe6}
+.dayPick:first-child{border:0;padding-top:0}
+.dayPick:last-child{padding-bottom:0}
+.dayPick b{font-size:.965rem;font-weight:640}
+.picks{gap:8px}
+.picks button{height:38px;padding:0 13px;border:1px solid #dce5e0;font-size:.904rem;font-weight:570;border-radius:9px;color:#465851;gap:6px}
+.picks button:hover{background:#f7f9f8}
+.picks button[data-pick=yes][aria-pressed=true]{background:#e2f8ef;color:#04764d;border-color:#0aa16e}
+.picks button[data-pick=no][aria-pressed=true]{background:#fff0ed;color:#b73730;border-color:#e47a72}
+#carry .notice{flex-wrap:wrap}
+.origin{white-space:normal;overflow-wrap:anywhere;user-select:all;padding:12px;background:#eef5f1;color:#175940;border-radius:8px;font-size:.92rem}
+.loginlink{background:#103c30;color:white;justify-content:center;gap:10px}
+.loginlink:hover{background:#1a5140;color:white}
+#googleButton{display:flex;justify-content:center;font-size:.93rem;color:var(--muted);min-height:40px;overflow:hidden}
+@media(max-width:1130px){
+ nav{gap:1.85vw}nav a{font-size:.88rem;gap:6px}.topbar{gap:12px}.topcontrols{gap:7px}
+ #profile{font-size:.88rem}#account{padding:0 10px}
+}
+@media(min-width:781px) and (max-width:1010px){
+ nav a .icon{display:none}.brand{font-size:1.36rem}#profile .cap{display:none}nav{gap:1.55vw}
+ #account .icon{display:none}.topbar{gap:8px}
+}
+@media(max-width:780px){.topcontrols{gap:8px}.topbar{gap:4px}#account{height:34px;padding:0 10px}}
+@media(max-width:580px){
+ .topcontrols{gap:3px}#profile .cap{display:none}#profile{font-size:.85rem;padding:0 5px}
+ #account .icon{display:none}#account{font-size:.836rem;height:32px;padding:0 9px}
+ .fresh{padding:28px 0 12px}.fresh h3{font-size:1.14rem}.fresh p{font-size:.92rem}.calendar-art{width:56px;height:56px;border-radius:16px}
+ .calendar-art svg{width:28px;height:28px}.historyBatch{flex-wrap:wrap}.historyBatch>span{font-size:.835rem}
+ .picks{gap:5px}.picks button{height:36px;padding:0 9px;gap:4px;font-size:.87rem}.dayPick{gap:6px}.dayPick b{font-size:.88rem}.dayPick small{font-size:.775rem}
+ .holiday .holstatus{text-align:center;font-size:.8rem}
+ .heading .actions{flex-wrap:wrap;gap:9px}
+}
+@media(max-width:430px){.picks button .icon{display:none}.historyBatch{padding:8px 10px}.historyBatch .field{font-size:.83rem}.historyBatch>span{max-width:125px}}
+@media(max-width:370px){
+ .brand{font-size:1.24rem;gap:4px}.brand svg{width:28px}.topbar{gap:1px}#profile{font-size:.78rem;padding:0 2px;gap:2px}#account{font-size:.79rem;padding:0 7px}
+ .picks button{font-size:.8rem;padding:0 7px}.dayPick b{font-size:.82rem}.historyBatch>span{max-width:103px}
+ .forecast .rowtop .link,.summary .rowtop .link{font-size:.8rem}.forecast .rowtop h2{font-size:.98rem}
+}

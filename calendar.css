@@ -1,0 +1,45 @@
+.policies{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px;font-size:.9rem}
+.policies a{color:#126c50;font-weight:580;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b2cec3}
+.policies a:hover{text-decoration-color:currentColor}
+footer{flex-wrap:wrap;gap:14px}
+.ownerCancelled,.calledOff>span{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-left:auto;color:#8f461b;font-weight:610;font-size:.875rem;line-height:1.35}
+.ownerCancelled{max-width:132px}
+.classrow:has(.ownerCancelled) .course b{text-decoration:line-through;color:#656e69}
+#cancellations{margin-bottom:var(--gap)}
+.changeNotice{margin-bottom:18px;gap:10px;background:#fff4e8;color:#7b431e;line-height:1.45;font-size:.94rem}
+.changeNotice strong{margin-left:auto;font-size:.88rem;color:#086b4d}
+#changeForm{display:flex;flex-direction:column;max-height:93dvh}
+#changeForm>.rowtop{padding:20px 24px 8px}
+#changeForm>.rowtop h2{font-size:1.32rem}
+#cancelScope fieldset{padding:0;margin:0;border:none}
+#cancelScope legend{font-size:.93rem;font-weight:620;padding:0 0 8px}
+.audience{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.audience label{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;gap:6px;padding:10px 4px;font-size:.92rem;font-weight:630;cursor:pointer}
+.audience label:has(:checked){color:#096a4a;background:#e6f9f0;border-color:#33ad84}
+.audience input{accent-color:#0b8960;width:16px;height:16px;margin:0}
+#changeError:empty,#cancelSlots:empty{display:none}
+#changeError{color:#b23227}
+#changeForm .fields{grid-template-columns:1fr 1.05fr}
+#changeForm .field select{padding-left:9px;padding-right:29px}
+#changeForm .select .icon{right:8px}
+#changeForm .foot .primary{white-space:normal;line-height:1.18}
+@media(max-width:780px){
+ footer{flex-direction:column;gap:9px}
+ .changeNotice{flex-wrap:wrap}
+ .changeNotice span{flex:1}
+ .ownerCancelled{max-width:115px}
+}
+@media(max-width:520px){
+ #changeForm>.rowtop{padding:16px 16px 6px}
+ #changeForm .fields{grid-template-columns:1fr}
+ .audience{gap:5px}
+ .audience label{font-size:.875rem;gap:4px}
+ .audience input{width:14px;height:14px}
+ .ownerCancelled{max-width:84px;text-align:right}
+ .ownerCancelled .icon{display:none}
+ #cancellations>.rowtop{flex-wrap:wrap;gap:12px}
+ .historyBatch .field{flex:1;justify-content:flex-end}
+ .historyBatch .field select{padding-left:8px;padding-right:24px;font-size:.87rem}
+ .historyBatch .select .icon{right:5px}
+ .historyBatch>span{max-width:none}
+}
