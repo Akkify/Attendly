@@ -1,0 +1,35 @@
+name: Attendly release checks
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: attendly-main
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ATTENDLY_REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:release
+      - name: Record tested release
+        run: |
+          echo "Passed all checks for $GITHUB_SHA. The Sites publisher can deploy this commit if it is still the tip of main." >> "$GITHUB_STEP_SUMMARY"
+          echo "[Check live revision](https://attendly-planner-r7m3.ovoidfield32.chatgpt.site/version.json)" >> "$GITHUB_STEP_SUMMARY"

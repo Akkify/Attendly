@@ -1,4 +1,6 @@
 const fs=require('fs')
+const revision=process.env.ATTENDLY_REVISION||'local'
+if(revision!=='local'&&!/^[a-f0-9]{40}$/.test(revision))throw new Error('Invalid release revision')
 const read=f=>fs.readFileSync(f,'utf8')
 const icons='layout-dashboard calendar-days calendar-check calendar-clock calendar-plus calendar-range palmtree history graduation-cap chevron-down chevron-left chevron-right plus minus pencil check x circle-check circle-x circle-dashed book-open layers target chart-no-axes-combined chart-line trending-up trending-down sliders-horizontal clock-3 external-link trash-2 settings-2 list-checks info calendar-off calendar-fold clipboard-check clipboard-list school timer rotate-ccw check-check flag map-pin circle-help notebook-tabs calendar-cog circle-alert alarm-clock calendar-sync'.split(' ');
 icons.push('ban','cloud','cloud-check','user-round','log-out','shield-check','lock-keyhole','calendar-check-2','refresh-cw')
@@ -47,6 +49,6 @@ const hash=require('node:crypto').createHash('sha256').update(html.split('<scrip
 require('esbuild').buildSync({
   stdin:{contents:read('worker.mjs').replace('ATTENDLY_HASH',hash),resolveDir:process.cwd(),sourcefile:'worker.mjs'},
   bundle:true,format:'esm',target:'es2022',platform:'browser',legalComments:'inline',
-  define:{ATTENDLY_HTML:JSON.stringify(html),ATTENDLY_PRIVACY:JSON.stringify(privacy),ATTENDLY_TERMS:JSON.stringify(terms)},outfile:'dist/server/index.js'
+  define:{ATTENDLY_REVISION:JSON.stringify(revision),ATTENDLY_HTML:JSON.stringify(html),ATTENDLY_PRIVACY:JSON.stringify(privacy),ATTENDLY_TERMS:JSON.stringify(terms)},outfile:'dist/server/index.js'
 });
 console.log(html.length+' bytes written');

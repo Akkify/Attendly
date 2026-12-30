@@ -148,6 +148,7 @@ export async function api(req,env){
 export default {async fetch(request,env){
  try{
   const path=new URL(request.url).pathname;
+  if(path==='/version.json'&&request.method==='GET')return json({revision:ATTENDLY_REVISION});
   if(path.startsWith('/api/'))return await api(request,env);
   const route=path.replace(/\/$/,'')||'/';
   const content=route==='/'||route==='/index.html'?ATTENDLY_HTML:
