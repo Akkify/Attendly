@@ -8,6 +8,7 @@ let logo='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none
 let licenses=['lucide-static','@fontsource-variable/dm-sans','@fontsource-variable/manrope'].map(p=>read('node_modules/'+p+'/LICENSE')).join('\n')
 let html=`<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8">
+<meta name="google-site-verification" content="_M2ByNXwtgoWQ7OodT87mUjGK3jPzvfUFgEkec7bwqw" />
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f8f8">
 <meta name="description" content="Plan your attendance at PICT Pune. Track SY-9, SY-10 and SY-11 classes, skip holidays and see when you'll reach 75%.">
 <title>Attendly • Attendance planner</title>
